@@ -1,0 +1,35 @@
+SVG TO PNG COORDINATE MAPPING INVESTIGATION
+
+Measured facts
+Plans requested: 10; plans inspected successfully: 10.
+The SVG width/height, viewBox, wall polygon bounds, PNG dimensions, and broad PNG ink bounds are measured from files.
+The canvas mapping columns use viewBox-to-PNG independent scaling: x'=(x-viewBoxX)*PNGWidth/viewBoxWidth; y'=(y-viewBoxY)*PNGHeight/viewBoxHeight.
+The contain mapping uses one uniform scale and centers the complete SVG viewBox in the PNG.
+The ink-fit scales/translations match only the outer wall bounding box to the broad raster ink bounding box. They are exploratory estimates, not verified correspondences.
+Measured canvas-scale range across successful plans: sx 0.9697 to 1.1843; sy 0.9248 to 1.1584.
+The sample includes plan 1478 and previously low-scoring ECC plans 3971, 10008, and 11141.
+
+Plan-by-plan comparison
+ID | SVG WxH | viewBox | PNG WxH | SVG ratio | PNG ratio | canvas sx,sy | wall bbox | PNG ink bbox | transforms/clips
+1 | 1736.5449905395508x1258.0203170776367 | 0 0 1736.5449905395508 1258.0203170776367 | 1684x1187 | 1.38038 | 1.41870 | 0.96974,0.94355 | 90.93,171.47,1611.01,1088.43 | 0;0;1683;1186 | transforms:193/0 (nonidentity wall ancestors:0), clip defs:0, wall clips:0
+1478 | 762.4499816894531x1456.6499938964844 | 0 0 762.4499816894531 1456.6499938964844 | 903x1622 | 0.52343 | 0.55672 | 1.18434,1.11351 | 255.37,142.03,762.45,1456.65 | 55;55;865;1519 | transforms:110/0 (nonidentity wall ancestors:0), clip defs:0, wall clips:0
+3971 | 1802.6500396728516x2277.420009613037 | 0 0 1802.6500396728516 2277.420009613037 | 1875x2372 | 0.79153 | 0.79047 | 1.04014,1.04153 | 232.26,34.41,1802.65,2277.42 | 58;32;1874;2313 | transforms:313/0 (nonidentity wall ancestors:0), clip defs:0, wall clips:0
+6249 | 1726.5541687011719x2038.3717498779297 | 0 0 1726.5541687011719 2038.3717498779297 | 1724x2134 | 0.84703 | 0.80787 | 0.99852,1.04691 | 33.28,118.16,1509.39,1983.90 | 0;0;1723;2133 | transforms:269/0 (nonidentity wall ancestors:0), clip defs:0, wall clips:0
+8265 | 714.3099822998047x1402.3700332641602 | 0 0 714.3099822998047 1402.3700332641602 | 761x1484 | 0.50936 | 0.51280 | 1.06536,1.05821 | 45.08,184.97,714.31,1244.06 | 0;0;760;1412 | transforms:163/0 (nonidentity wall ancestors:0), clip defs:0, wall clips:0
+10008 | 2548.189971923828x2092.330078125 | 0 0 2548.189971923828 2092.330078125 | 2709x2138 | 1.21787 | 1.26707 | 1.06311,1.02183 | 363.97,181.38,2548.19,1991.65 | 0;0;2634;2100 | transforms:287/1 (nonidentity wall ancestors:0), clip defs:0, wall clips:0
+11141 | 1017.7245407104492x1445.9999809265137 | 0 0 1017.7245407104492 1445.9999809265137 | 993x1675 | 0.70382 | 0.59284 | 0.97571,1.15837 | 70.01,54.02,958.27,1327.54 | 0;0;992;1674 | transforms:165/0 (nonidentity wall ancestors:0), clip defs:0, wall clips:0
+12258 | 2187.1298828125x1514.2900085449219 | 0 0 2187.1298828125 1514.2900085449219 | 2331x1626 | 1.44433 | 1.43358 | 1.06578,1.07377 | 148.50,302.42,2187.13,1416.90 | 0;0;2330;1625 | transforms:183/1 (nonidentity wall ancestors:0), clip defs:0, wall clips:0
+13640 | 576.580020904541x962.3700094223022 | 0 0 576.580020904541 962.3700094223022 | 601x890 | 0.59913 | 0.67528 | 1.04235,0.92480 | 51.62,8.61,576.58,871.14 | 51;8;578;889 | transforms:73/0 (nonidentity wall ancestors:0), clip defs:0, wall clips:0
+20113 | 1420.0600128173828x1131.0500144958496 | 0 0 1420.0600128173828 1131.0500144958496 | 1463x1138 | 1.25552 | 1.28559 | 1.03024,1.00614 | 33.92,42.91,1420.06,1058.37 | 0;14;1462;1122 | transforms:98/0 (nonidentity wall ancestors:0), clip defs:0, wall clips:0
+
+Assessment
+FACT: a direct viewBox-to-PNG mapping is always calculable from each pair of canvas sizes, but its existence does not establish that the SVG drawing occupies the same crop or margins as the PNG.
+FACT: the calculated canvas scales vary by plan; this sample does not support one shared numeric SVG-unit-to-pixel scale for all plans. Per-plan canvas scaling remains a candidate, not a verified annotation-to-image mapping.
+FACT: the image ink bounds include text, dimensions, furniture, and other dark marks; they are not wall-only bounds.
+HYPOTHESIS: if wall bounds mapped by direct canvas scaling are consistently inset/outset relative to image ink bounds, per-plan crop, whitespace, or image composition may explain the mismatch. This needs visual or point-level confirmation.
+HYPOTHESIS: per-plan crop, whitespace, or image composition may account for some differences; actual landmark correspondences are needed to distinguish those effects from independent resizing.
+LIMIT: matching aspect ratios alone cannot prove alignment; even identical aspect ratios allow arbitrary translation, cropping, and content differences.
+No ECC was used. No masks were generated. Source SVGs and PNGs were read only.
+
+Warnings
+None reported by the structural scan.

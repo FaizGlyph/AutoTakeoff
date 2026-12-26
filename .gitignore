@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+
+# CubiCasa5K dataset and original archive
+cubicasa5k/
+cubicasa5k.zip
+**/cubicasa5k/
+**/cubicasa5k.zip
+
+# Generated diagnostic image collections
+direct_mapping_visuals/
+registration_validation/
+wall_landmark_investigation/*.png
+coordinate_overlay.png
+registered_overlay.png
+
+# Local landmark-picker output
+wall_landmark_investigation/manual_correspondences_1478.csv
+
+# Temporary files and logs
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Editors and local IDE state
+.vscode/
+.idea/
+
+# Model weights and checkpoints
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.weights
+*.pkl
+*.pickle
